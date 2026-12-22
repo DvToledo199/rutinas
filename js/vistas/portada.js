@@ -7,6 +7,7 @@ import { crearFigurin } from '../figurin.js';
 import { sePuede } from '../encendida.js';
 import { crearPasos, duracionEstimada } from '../rutina.js';
 import { discos } from '../sesion.js';
+import { loCallaElSilencio } from '../sonido.js';
 import { dondeEstoy, minutos } from '../textos.js';
 import { listaDeBloques } from './bloques.js';
 import { abrirFicha } from './hojas.js';
@@ -42,8 +43,10 @@ export function vistaPortada({ rutina, sesion, alEmpezar, alSeguir }) {
       rutina.avisos.map((aviso) => h('p.aviso', {}, aviso)),
       listaDeBloques(rutina, { alElegir: ver }),
       !sePuede() && h('p.aviso', {}, 'Este navegador no puede mantener la pantalla encendida. Quita el bloqueo automático mientras entrenas.')),
-    h('div.mandos.portada-mandos', {},
-      sesion && h('button.secundario.con-texto', { type: 'button', onclick: alEmpezar }, 'De cero'),
-      h('button.principal', { type: 'button', onclick: sesion ? alSeguir : alEmpezar }, sesion ? 'Seguir' : 'Empezar')));
+    h('div.portada-mandos', {},
+      loCallaElSilencio(navigator) && h('p', {}, 'Quita el modo silencio para oír los pitidos.'),
+      h('div.mandos', {},
+        sesion && h('button.secundario.con-texto', { type: 'button', onclick: alEmpezar }, 'De cero'),
+        h('button.principal', { type: 'button', onclick: sesion ? alSeguir : alEmpezar }, sesion ? 'Seguir' : 'Empezar'))));
   return { nodo, cerrar: muestra.parar };
 }

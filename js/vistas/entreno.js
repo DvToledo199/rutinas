@@ -3,6 +3,7 @@ import { h, icono, conColor } from '../dom.js';
 import { crearBarra } from '../barra.js';
 import { colorDe } from '../colores.js';
 import { arrancar, faseDe, pausar, seguir, transcurrido } from '../crono.js';
+import { destellar } from '../destello.js';
 import { EJERCICIOS } from '../ejercicios.js';
 import { crearFigurin } from '../figurin.js';
 import { crearPasos } from '../rutina.js';
@@ -49,6 +50,11 @@ export function vistaEntreno({ rutina, sesion: inicial, alCambiar, alSalir, alTe
   const nodo = h('main.entreno', {});
 
   const paso = () => pasos[sesion.paso];
+
+  function avisar(tipo) {
+    sonar(tipo);
+    destellar(nodo, tipo);
+  }
 
   function mover(como, ...datos) {
     // Dos toques seguidos sin querer no se saltan un ejercicio.
@@ -134,7 +140,7 @@ export function vistaEntreno({ rutina, sesion: inicial, alCambiar, alSalir, alTe
       boton.style.setProperty('--nivel', f.parte);
       rotulo.textContent = crono.corre ? enFase(f, estilo) : 'En pausa';
       escribir(numero, f.fase === 'fin' ? '' : reloj(f.quedan));
-      if (antes) sonar(antes.fase === f.fase ? avisoEntre(antes.quedan, f.quedan) : 'largo');
+      if (antes) avisar(antes.fase === f.fase ? avisoEntre(antes.quedan, f.quedan) : 'largo');
       antes = f;
       if (f.fase === 'fin') {
         [crono, cuenta] = [null, null];
@@ -166,7 +172,7 @@ export function vistaEntreno({ rutina, sesion: inicial, alCambiar, alSalir, alTe
       const total = actual.segundos + sesion.extra;
       nodo.style.setProperty('--nivel', Math.max(0, 1 - (ahora - sesion.desde) / 1000 / total));
       escribir(numero, reloj(quedan));
-      sonar(avisoEntre(antes ?? quedan + 1, quedan));
+      avisar(avisoEntre(antes ?? quedan + 1, quedan));
       antes = quedan;
       if (quedan === 0) {
         sinTocarHasta = 0;

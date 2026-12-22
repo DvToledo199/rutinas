@@ -92,6 +92,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .portada-desfile { display: none; }
 .portada-lista { padding-block: 26px 20px; }
 .portada-mandos { position: sticky; bottom: 0; margin-inline: calc(-1 * var(--lado)); padding: 12px var(--lado) var(--baja); background: var(--papel); box-shadow: 0 -1px 0 var(--raya); }
+.portada-mandos p { padding-bottom: 10px; text-align: center; font-size: .9375rem; color: var(--tinta-suave); }
 .aviso { padding: 12px 16px; margin-bottom: 20px; border-radius: 12px; background: #FFE9B0; color: var(--tinta); font-size: 1rem; }
 
 .bloques { display: grid; gap: 30px; }
@@ -143,6 +144,11 @@ html:has(.entreno) { overscroll-behavior: none; }
 .entreno.adelante .escena, .entreno.adelante .texto { animation: entra .22s ease-out; }
 .entreno.atras .escena, .entreno.atras .texto { animation: entra .22s ease-out; --desde: -28px; }
 @keyframes entra { from { transform: translateX(var(--desde, 28px)); } }
+
+/* Cada pitido trae un destello: la pantalla se llena de color y se vacía sola */
+
+.entreno::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color); opacity: 0; pointer-events: none; }
+.entreno.descanso::after { background: rgb(255 255 255 / .4); }
 
 /* Cronómetro: el propio texto de los segundos es el botón */
 
@@ -247,8 +253,10 @@ html:has(.entreno) { overscroll-behavior: none; }
 
 @media (orientation: landscape) and (min-width: 900px) and (min-height: 620px) {
   :root { --mini: 128px; --lado: max(40px, env(safe-area-inset-left)); --sube: max(18px, env(safe-area-inset-top)); --baja: max(26px, env(safe-area-inset-bottom)); }
-  .portada { grid-template: "titulo lista" auto "desfile lista" 1fr "mandos lista" auto / minmax(0, 1fr) minmax(0, 1fr); }
-  .portada-desfile { display: block; grid-area: desfile; position: sticky; top: 240px; height: calc(100dvh - 370px); min-height: 0; }
+  /* La lista se desliza por su lado y el muñeco ocupa justo lo que dejan libre el título y el botón */
+  .portada { height: 100dvh; grid-template: "titulo lista" auto "desfile lista" minmax(0, 1fr) "mandos lista" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .portada-desfile { display: block; grid-area: desfile; }
+  .portada-lista { overflow-y: auto; margin: calc(-14px - var(--sube)) calc(-1 * var(--lado)) 0 -8px; padding: calc(20px + var(--sube)) var(--lado) 20px 8px; }
   .donde { font-size: 1.25rem; }
   .entreno .consejos { display: grid; gap: 10px; margin-top: 18px; }
   .proximo .escena { width: min(100%, 360px); height: min(40dvh, 320px); }

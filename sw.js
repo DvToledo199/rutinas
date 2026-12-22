@@ -1,19 +1,20 @@
 // Lo escribe herramientas/preparar.mjs: no lo edites a mano.
 // Guarda la app entera en el móvil para que se abra al momento y funcione sin cobertura.
-const VERSION = 'rutinas-bae985fb415b';
+const VERSION = 'rutinas-df9b096b70b8';
 // Cada archivo va con su huella: si llega uno de otra versión, no se guarda nada y se reintenta otro día.
 const ARCHIVOS = {
-  "css/estilo.css": "X0VXKRBOprqAUv40TIZBa9l8PK3Ctz0aa/nnzb6V9SA=",
+  "css/estilo.css": "I+L4NTDBhcMRWeDtAwc6bWpyBNw78bBJyJAPH9hLiuw=",
   "iconos/icono-180.png": "XOJf/FKW54nEWlnGUM8V0sBTtpz4CCAPwyugrhdKyHY=",
   "iconos/icono-192.png": "iagkOQEtPyIGBDNPoKCGL15rNxQWDnrczxC2WitLJCc=",
   "iconos/icono-512.png": "r51DLgJdG3VXsVJT9jGqsHLsV9Ky/dZVyGktedSiZo8=",
   "iconos/icono.svg": "IVLybuPQ3qhvvMRlr7sxbZDTj0N50DBy64SrjMvASUc=",
-  "index.html": "PzgvYY5QuYukopKo9T+XduQRvqf845PNVDL4ULDN5pY=",
+  "index.html": "H3eKBro9z3MIP2wTxHGPCeFJkNOdSqZj6YAeClBa3pc=",
   "js/app.js": "roOOGyDGO+6BVsJG9s+wRVqLzmMgzEmVx3sWaa8y97A=",
   "js/barra.js": "wKEBTt5lpmOhJcUwxsj6LGm5TvhUhZmOg5K1IsLoFOI=",
   "js/colores.js": "LxuBDtxYP7rH+nOud4nPyZdzSMyukTIOUPyKOb8zAic=",
   "js/crono.js": "XE34oL6JhqsrXLQIpu7wDqsuelyXuj6+GOAzvbTtd+g=",
   "js/cuerpo.js": "SnkMUuQmF15lFfmxDWg0MlJEVwP3Bvt8ofXcKg00YUY=",
+  "js/destello.js": "ocMBNIduX2rm4rIYjGbdlZOjYADvoOBq8htHAFYVgJg=",
   "js/dom.js": "TLwfekm+Amq4VYfhTr+xq+sZuEdbq18oVoBy2QRtUxA=",
   "js/ejercicios.js": "eiagowwty6+RFC6rL4RPV//RwKWiQNHo9g/0fQRJvus=",
   "js/ejercicios/antebrazo.js": "vwsAWFqx53DfgS9HPSaCBBJWkoxK8JunS5FVnDBVQ6Y=",
@@ -38,16 +39,16 @@ const ARCHIVOS = {
   "js/ruta.js": "00MZk3rKAZcmXmkUS83E91UTMoRB/0/lESFyD67W5R4=",
   "js/rutina.js": "00ZkPvVnz/Sr+3CkdJJFwZbGjntxyFI7PlG+uV8XiZI=",
   "js/sesion.js": "czPWTM9MEGgacLdTcph7xgpb08fMuBsDnyI+hUMYZUI=",
-  "js/sonido.js": "H6jDVfI4k39G8zds+drfQYmaWu4hfNoKsKBA5hXRqiM=",
+  "js/sonido.js": "mQhq9JDrQ2ZhsTm3UW2d5lHyrLlXZdKBKF7dh3U8AAk=",
   "js/textos.js": "Pt2KKcpgvm76iHy4YAUe/reo4uRDyXKN/0uSChjUXC0=",
   "js/tiempo.js": "40/beEmjGKwmicA2V43MohhMl6ewHRE9MYngY8dhaR0=",
   "js/vistas/bloques.js": "Ae1I2xDoE8c8+v61cVb1GTU1P8tlsyXY/PdeLTIXoL4=",
   "js/vistas/catalogo.js": "IY5YoKY0SOs8hb3Q7baj7BTDfKG8jh+WL4BNvAMzAIQ=",
-  "js/vistas/entreno.js": "hapMHCoIswqPHQZgOXqVeTBLHMmYshv0r4VrcOu1sVY=",
+  "js/vistas/entreno.js": "nNoSO/yOL3eqoZq4+7ug91uAsB0T7ZgvUgsQ0OnnT6A=",
   "js/vistas/final.js": "ee/monoXQR5ZhNeodSDsNa8r2HbD9wqv4+oDI85JM10=",
   "js/vistas/hojas.js": "p9tL5wtLI/BMYdJc91UPK0y+BcjGJRAmdetKULDzsK8=",
   "js/vistas/inicio.js": "eBbfndlDMUj32uAJBDi+zqARb7XkztEZknk0YRcF06k=",
-  "js/vistas/portada.js": "KsithlLAdUXqtFKGYqyWZLXpGK9927dSkaMyf6W+y8o=",
+  "js/vistas/portada.js": "97LMYWS0d5x+okHM7i0DHOopnVcobMlIP8kSO6Fma0M=",
   "manifest.webmanifest": "gDVOih4RMLyve2ENeR6IGeNidRoI4KZSWxR1G+jdaDk="
 };
 
