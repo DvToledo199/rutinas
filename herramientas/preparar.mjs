@@ -20,18 +20,18 @@ export function crearPortadaHtml(html) {
 }
 
 export function crearServicio() {
-  const archivos = archivosDeLaApp();
-  const huella = createHash('sha256');
-  for (const a of archivos) huella.update(a).update(readFileSync(join(RAIZ, a)));
+  const huella = (datos, formato) => createHash('sha256').update(datos).digest(formato);
+  const archivos = JSON.stringify(Object.fromEntries(archivosDeLaApp().map((a) => [a, huella(readFileSync(join(RAIZ, a)), 'base64')])), null, 2);
   return `// Lo escribe herramientas/preparar.mjs: no lo edites a mano.
 // Guarda la app entera en el móvil para que se abra al momento y funcione sin cobertura.
-const VERSION = 'rutinas-${huella.digest('hex').slice(0, 12)}';
-const ARCHIVOS = ${JSON.stringify(archivos, null, 2)};
+const VERSION = 'rutinas-${huella(archivos, 'hex').slice(0, 12)}';
+// Cada archivo va con su huella: si llega uno de otra versión, no se guarda nada y se reintenta otro día.
+const ARCHIVOS = ${archivos};
 
 self.addEventListener('install', (evento) => {
   const guardar = async () => {
     const cache = await caches.open(VERSION);
-    await cache.addAll(ARCHIVOS.map((archivo) => new Request(archivo, { cache: 'reload' })));
+    await cache.addAll(Object.entries(ARCHIVOS).map(([archivo, huella]) => new Request(archivo, { cache: 'reload', integrity: 'sha256-' + huella })));
     await self.skipWaiting();
   };
   evento.waitUntil(guardar());

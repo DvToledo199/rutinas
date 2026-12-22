@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { archivosDeLaApp, crearServicio, crearPortadaHtml } from '../herramientas/preparar.mjs';
 
 const leer = (ruta) => readFileSync(new URL(`../${ruta}`, import.meta.url), 'utf8');
@@ -26,6 +28,25 @@ test('lo publicado está al día: npm run preparar después de cada cambio', () 
   assert.ok(existsSync(new URL('../sw.js', import.meta.url)), 'falta sw.js');
   assert.equal(leer('index.html'), crearPortadaHtml(leer('index.html')));
   assert.equal(leer('sw.js'), crearServicio());
+});
+
+test('la copia del móvil comprueba cada archivo, para no mezclar dos versiones', async () => {
+  const oyentes = {};
+  let pedidos;
+  let terminado;
+  runInNewContext(crearServicio(), {
+    self: { addEventListener: (tipo, f) => { oyentes[tipo] = f; }, skipWaiting: async () => {} },
+    caches: { open: async () => ({ addAll: async (lista) => { pedidos = lista; } }) },
+    Request: class { constructor(url, opciones) { Object.assign(this, { url, ...opciones }); } },
+  });
+  oyentes.install({ waitUntil: (p) => { terminado = p; } });
+  await terminado;
+  assert.deepEqual(Array.from(pedidos, (p) => p.url), archivos);
+  for (const { url, cache, integrity } of pedidos) {
+    const huella = createHash('sha256').update(readFileSync(new URL(`../${url}`, import.meta.url))).digest('base64');
+    assert.equal(integrity, `sha256-${huella}`, url);
+    assert.equal(cache, 'reload', url);
+  }
 });
 
 test('la app no pide nada a ninguna otra web', () => {
