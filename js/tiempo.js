@@ -38,3 +38,12 @@ export function momento(ejercicio, segundos) {
   const avance = suave(Math.min(1, (s - tramo.inicio) / tramo.dura));
   return { pose: mezclar(porLados(ejercicio.poses[tramo.de]), porLados(ejercicio.poses[tramo.a]), avance), tramo: indice, avance };
 }
+
+/**
+ * Los ejercicios que se aguantan van a la par de la cuenta: mientras te colocas se ve cómo llegar, luego se quedan quietos y al acabar bajan.
+ * Devuelve qué se dibuja en esa fase y desde qué segundo.
+ */
+export function alCompas(ejercicio, fase) {
+  if (fase === 'aguanta') return { dibujo: { ...ejercicio, poses: [ejercicio.poses.at(-1)] }, desde: 0 };
+  return { dibujo: ejercicio, desde: fase === 'colocate' ? 0 : linea(ejercicio).tramos[1].inicio };
+}

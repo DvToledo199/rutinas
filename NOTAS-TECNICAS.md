@@ -24,7 +24,7 @@ Los ejercicios que hay se ven en la propia web, en `#ejercicios`. Su nombre para
 
 ## Añadir un ejercicio
 
-1. Escribe su ficha en el archivo de su zona, dentro de `js/ejercicios/`. Lo más rápido es partir de uno parecido. Las posturas se dan en centímetros (x hacia delante, y hacia arriba, z hacia la derecha) y el resto del movimiento sale solo.
+1. Escribe su ficha en el archivo de su zona, dentro de `js/ejercicios/`. Lo más rápido es partir de uno parecido. Las posturas se dan en centímetros (x hacia delante, y hacia arriba, z hacia la derecha) y el resto del movimiento sale solo. Si es de aguantar y conviene enseñar cómo se llega, dale dos posturas y pon `aguanta: true`: con la cuenta en marcha el muñeco se queda quieto en la segunda.
 2. Míralo en todas sus posturas en `http://localhost:8377/herramientas/hoja.html?ids=nombre-del-ejercicio&vistas=0,1`.
 3. Pasa las pruebas: avisan si un pie atraviesa el suelo, si una mano no llega o si falta algún dato de la ficha.
 

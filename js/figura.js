@@ -9,6 +9,8 @@ export const MEDIDAS = {
 };
 const M = MEDIDAS;
 const ALTURA_MUNECA = 3.6;
+const ENCIMA_DEL_MUSLO = 10.5; // del centro del muslo al del tobillo que descansa en él
+const PASA_DE_LARGO = 5; // lo que ese tobillo asoma por el otro lado
 
 const espejo = ([x, y, z = 0], lado) => [x, y, z * lado];
 const marco = (arriba, frente) => {
@@ -59,7 +61,16 @@ function ponerBrazo(spec, pecho, pelvis, lado) {
   return { hombro, codo, muneca, dedos, pulgar, palma, puno: desde(muneca, [dedos, M.puno]), abierta: Boolean(spec.palma || spec.abierta), falta };
 }
 
-function ponerPierna(spec, pelvis, origen, lado) {
+/** Pierna cruzada: el tobillo descansa en el otro muslo, a la altura `sobre` (0 cadera, 1 rodilla), con la puntera a lo largo de él. */
+function cruzada({ sobre, ...spec }, otra, pelvis, lado) {
+  const muslo = unitario(resta(otra.rodilla, otra.cadera));
+  const fuera = por(pelvis.derecha, lado);
+  const bola = desde(otra.cadera, [muslo, M.muslo * sobre + M.bola], [cruz(pelvis.derecha, muslo), ENCIMA_DEL_MUSLO], [fuera, -PASA_DE_LARGO - M.tobillo]);
+  return { rodillas: [0, 0, 1], ...spec, pie: espejo(bola, lado), punta: espejo(muslo, lado), suelo: espejo(fuera, lado) };
+}
+
+function ponerPierna(spec, pelvis, origen, lado, otra) {
+  if (spec.sobre) spec = cruzada(spec, ponerPierna(otra, pelvis, origen, -lado), pelvis, lado);
   const cadera = desde(origen, [pelvis.derecha, M.cadera * lado]);
   if (spec.cadera) {
     const rodilla = desde(cadera, [direccion(pelvis, spec.cadera, lado), M.muslo]);
@@ -106,8 +117,8 @@ export function esqueleto(pose) {
     pelvis: { ...pelvis, centro: cadera },
     pecho: { ...pecho, centro: desde(cintura, [pecho.arriba, 15]) },
     cabeza: { ...cara, nuca, centro: desde(nuca, [cara.arriba, M.cabeza], [cara.frente, 2]) },
-    D: { ...ponerBrazo(pose.brazoD ?? pose.brazos, pecho, { ...pelvis, origen: cadera }, 1), ...renombrar(ponerPierna(pose.piernaD ?? pose.piernas, pelvis, cadera, 1)) },
-    I: { ...ponerBrazo(pose.brazoI ?? pose.brazos, pecho, { ...pelvis, origen: cadera }, -1), ...renombrar(ponerPierna(pose.piernaI ?? pose.piernas, pelvis, cadera, -1)) },
+    D: { ...ponerBrazo(pose.brazoD ?? pose.brazos, pecho, { ...pelvis, origen: cadera }, 1), ...renombrar(ponerPierna(pose.piernaD ?? pose.piernas, pelvis, cadera, 1, pose.piernaI)) },
+    I: { ...ponerBrazo(pose.brazoI ?? pose.brazos, pecho, { ...pelvis, origen: cadera }, -1), ...renombrar(ponerPierna(pose.piernaI ?? pose.piernas, pelvis, cadera, -1, pose.piernaD)) },
   };
 }
 

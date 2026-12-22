@@ -1,4 +1,4 @@
-import { A_CUATRO, DE_PIE, EN_JARRAS, brazosHacia, mas } from '../posturas.js';
+import { A_CUATRO, DE_PIE, EN_JARRAS, bocaArriba, brazosHacia, mas } from '../posturas.js';
 import { banqueta, pared } from '../material.js';
 import { desde } from '../espacio.js';
 
@@ -6,6 +6,10 @@ const lomo = (pelvis, columna, cabeza, x, y) => ({
   cadera: [x, y], torso: pelvis, columna, cabeza,
   piernas: { cadera: [pelvis, 0], rodilla: [pelvis - 90, 0], punta: 78 }, brazos: { palma: [46, 0, 17] },
 });
+
+// Figura de 4: el tobillo derecho en el muslo izquierdo, y las manos hacia ese muslo.
+const CUATRO = { ...bocaArriba(), piernaD: { sobre: 0.84, rodillas: [0.25, 0, 1] } };
+const alMuslo = (enCadera, pulgar) => ({ enCadera, pulgar, codos: [-1, 0, 1] });
 
 export default {
   'gato-camello': {
@@ -24,9 +28,21 @@ export default {
     poses: [{ cadera: [12, 47], torso: -4, piernaD: { pie: [58, 0, 9] }, piernaI: { cadera: [-26, 0], rodilla: [-94, 0], punta: 78 }, brazos: EN_JARRAS }],
     guias: (e) => [[desde(e.cabeza.centro, [[1, 0, 0], -30]), desde(e.pelvis.centro, [[1, 0, 0], -30])]],
   },
+  'estirar-gluteo': {
+    nombre: 'Estirar el glúteo en figura de 4', alias: ['estiramiento-gluteo', 'estiramiento-de-gluteo-en-figura-de-4', 'estiramiento-del-piriforme', 'piriforme', 'figura-4', 'figura-4-tumbado'],
+    zona: 'movilidad', material: [], unidad: 'segundos', defecto: 30, lados: 'lado',
+    claves: ['Cruza un tobillo sobre el otro muslo y abre la rodilla.', 'Coge ese muslo por detrás, acércalo al pecho y aguanta.', 'Se nota en el glúteo, no en la rodilla.'],
+    evita: 'Levantar la cabeza y tirar con los brazos.',
+    camara: { giro: 42, alto: 20 }, acercar: { brazoD: 14 }, esterilla: [-84, 72, 42], aguanta: true, ritmo: [2, 2], pausa: [5, 0.8],
+    poses: [
+      { ...CUATRO, piernaI: { cadera: [49, 0], rodilla: [-62, 0], punta: 28 }, brazoD: alMuslo([16, -4, -1], [1, 0, 0]), brazoI: alMuslo([16, -4, 19], [1, 0, 0]) },
+      { ...CUATRO, piernaI: { cadera: [116, 0], rodilla: [6, 0], punta: 14 }, brazoD: alMuslo([27, 0, -6], [0, 1, 0]), brazoI: alMuslo([27, 0, 10], [0, 1, 0]) },
+    ],
+    flechas: [{ sigue: (e) => e.I.rodilla, lejos: [-12, 42, 0] }],
+  },
   isquios: {
     nombre: 'Estirar por detrás del muslo', alias: ['estiramiento-isquios', 'isquiotibiales'], zona: 'movilidad', material: ['banqueta'], unidad: 'segundos', defecto: 30, lados: 'pierna',
-    claves: ['Talón encima de la banqueta.', 'Inclínate con la espalda recta.', 'Nota el tirante, sin forzar.'],
+    claves: ['Talón encima de la banqueta.', 'Inclínate con la espalda recta.', 'Nota la tirantez, sin forzar.'],
     evita: 'Rebotar para llegar más lejos.',
     esterilla: [-44, 108, 38],
     poses: [{ cadera: [0, 90], torso: 42, cabeza: -10, piernaI: { pie: [8, 0, 9] }, piernaD: { cadera: [104.5, 0], rodilla: [104.5, 0], punta: -4 }, brazos: brazosHacia(52, 42) }],

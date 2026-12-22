@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { largo, resta, mezclar, dosHuesos, envolvente, crearCamara } from '../js/espacio.js';
+import { largo, resta, mezclar, dosHuesos, envolvente, crearCamara, punto, unitario, perpendicular } from '../js/espacio.js';
 import { esqueleto, MEDIDAS } from '../js/figura.js';
 import { linea, momento } from '../js/tiempo.js';
 
@@ -115,6 +115,23 @@ test('un ejercicio de aguantar tiene una sola postura y no se mueve', () => {
   assert.equal(momento(ejercicio, 0).pose.v, 7);
   assert.equal(momento(ejercicio, 99).pose.v, 7);
   assert.equal(momento(ejercicio, 99).tramo, null);
+});
+
+test('un tobillo puede descansar en el otro muslo y lo sigue cuando se mueve, con cualquiera de las dos piernas', () => {
+  for (const [cruza, apoya, lado] of [['D', 'I', 1], ['I', 'D', -1]]) {
+    for (const muslo of [50, 85, 115]) {
+      const e = esqueleto({ ...DE_PIE, cadera: [0, 11], torso: -90, [`pierna${apoya}`]: { cadera: [muslo, 0], rodilla: [0, 0] }, [`pierna${cruza}`]: { sobre: 0.8 } });
+      const eje = unitario(resta(e[apoya].rodilla, e[apoya].cadera));
+      const hasta = resta(e[cruza].tobillo, e[apoya].cadera);
+      const encima = perpendicular(hasta, eje);
+      cerca(punto(hasta, eje), 0.8 * MEDIDAS.muslo, 0.05);
+      assert.ok(largo(encima) > 9 && largo(encima) < 13, `apoyado, a ${largo(encima)} cm del centro del muslo`);
+      assert.ok(punto(encima, perpendicular(resta(e[apoya].tobillo, e[apoya].rodilla), eje)) < 0, 'por delante del muslo, no por detrás');
+      cerca(punto(e[cruza].pie.eje, eje), 1);
+      assert.ok(e[cruza].rodilla[2] * lado > 15, 'la rodilla se abre hacia su lado');
+      cerca(e[cruza].faltaPierna, 0, 0.05);
+    }
+  }
 });
 
 test('las manos apoyadas en el cuerpo lo siguen aunque se incline', () => {

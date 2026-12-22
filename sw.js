@@ -1,6 +1,6 @@
 // Lo escribe herramientas/preparar.mjs: no lo edites a mano.
 // Guarda la app entera en el móvil para que se abra al momento y funcione sin cobertura.
-const VERSION = 'rutinas-f45457c9669b';
+const VERSION = 'rutinas-74dc1de02ea3';
 // Cada archivo va con su huella: si llega uno de otra versión, no se guarda nada y se reintenta otro día.
 const ARCHIVOS = {
   "css/estilo.css": "tMPQeK0T9/xrDl6349RpIsDaIvLuusDnEO9yBzLKYd0=",
@@ -24,14 +24,14 @@ const ARCHIVOS = {
   "js/ejercicios/empuje.js": "z5TtV1fKYsqBKeJIWEZyjJ/b59XYpwA6MdYy3NdvECI=",
   "js/ejercicios/gluteo.js": "Rl/xQgGTK5QuLh4mFy2iBCixuKfYimOTbg4FxyDf5QQ=",
   "js/ejercicios/hombro.js": "d16Wqp5XyH+3wuzwbyF2uU19VUbR17IFuOFTBrkt2SM=",
-  "js/ejercicios/movilidad.js": "U/roXarMQRi3tlkWrqyDVe9C8ae6pCyX5disv9BLsh8=",
+  "js/ejercicios/movilidad.js": "IFi16JxmbyCwD+TeyQ6cOqhvSuvvlGwoCpMeyQjFDP0=",
   "js/ejercicios/piernas.js": "MC4HygyzWWJMqny99b05jBwesCzdMLAu5hkgAdzgYLk=",
   "js/ejercicios/tiron.js": "cL1g28GgDtFqxbsITFD6H4XmNbWNbzyJ8e6sTznKybM=",
   "js/encendida.js": "h7/Vu8uKyrzcYT9Rr5e1srv/ayxtKcC18pdpswMVZ2o=",
   "js/escena.js": "UoZ0v1T3Wo38q5uync/q4Wj/hhfHW7SwIWbKRS53c2c=",
   "js/espacio.js": "Layk9P67LIEuKv3fG3FLi/v9ueyLCXDsEpfnBkmve80=",
-  "js/figura.js": "rpFU1DBR5xawzSlRlpINMDdht4xKkxYoxSCn9ZG5aoA=",
-  "js/figurin.js": "BXnt3Yn6NRa/KtZopUKHvB8t8K6lxgJGvL3mEYI/J10=",
+  "js/figura.js": "TpjB6kvGsxiyW3pPxP1c2KWyrGSlsJ6zc0zB7EGs+CE=",
+  "js/figurin.js": "oreer8Knn2LK/ir+1wq7q2z0WWSqQlFeGRPXf8aXkaw=",
   "js/final.js": "JV5aGgN1ccCvGxfvQuTHXKUYu4XjpehyHY3j6AP6RfY=",
   "js/lienzo.js": "QPUcArAcwX4rwgV2GLxoRF2kR7lWOlXC5orhvmSx3OE=",
   "js/material.js": "+R0Bne0BIQW7Mq07VhKzFaMUWupczBRnn7uCMu8PoQk=",
@@ -42,10 +42,10 @@ const ARCHIVOS = {
   "js/sesion.js": "czPWTM9MEGgacLdTcph7xgpb08fMuBsDnyI+hUMYZUI=",
   "js/sonido.js": "mQhq9JDrQ2ZhsTm3UW2d5lHyrLlXZdKBKF7dh3U8AAk=",
   "js/textos.js": "Pt2KKcpgvm76iHy4YAUe/reo4uRDyXKN/0uSChjUXC0=",
-  "js/tiempo.js": "40/beEmjGKwmicA2V43MohhMl6ewHRE9MYngY8dhaR0=",
+  "js/tiempo.js": "mSm9rCzrP1CHltWRqdb4P7nDGoZzPeunpLM2jQ6bXrE=",
   "js/vistas/bloques.js": "Ae1I2xDoE8c8+v61cVb1GTU1P8tlsyXY/PdeLTIXoL4=",
   "js/vistas/catalogo.js": "Qlm2cBlnX5pIXJtCAT5VV1+cQTeE513WUg8DZEcYSMs=",
-  "js/vistas/entreno.js": "nNoSO/yOL3eqoZq4+7ug91uAsB0T7ZgvUgsQ0OnnT6A=",
+  "js/vistas/entreno.js": "q5gUSYxtnPPh69ssigLunN+0Wi1GSCUL/whpN2I+Q+k=",
   "js/vistas/final.js": "ee/monoXQR5ZhNeodSDsNa8r2HbD9wqv4+oDI85JM10=",
   "js/vistas/hojas.js": "wBQHPk2MWqYnilLJmVFhqSoXV6VZeddpKGcQpr/J/9g=",
   "js/vistas/inicio.js": "1jRers5PHCz6SK2WPQNHwRdbDKCNl+UzVJcn587zJMk=",

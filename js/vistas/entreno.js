@@ -113,7 +113,7 @@ export function vistaEntreno({ rutina, sesion: inicial, alCambiar, alSalir, alTe
   }
 
   function cronometro(ej, ficha) {
-    const estilo = { lados: ej.lados, quieto: ficha ? ficha.poses.length === 1 : true };
+    const estilo = { lados: ej.lados, quieto: ficha ? ficha.poses.length === 1 || ficha.aguanta : true };
     const [rotulo, numero] = [h('span.crono-rotulo'), h('strong.crono-numero')];
     const boton = h('button.crono', { type: 'button', onclick: tocar }, rotulo, numero);
     const dibujo = (nombre) => boton.replaceChildren(icono(nombre), rotulo, numero);
@@ -141,6 +141,7 @@ export function vistaEntreno({ rutina, sesion: inicial, alCambiar, alSalir, alTe
       rotulo.textContent = crono.corre ? enFase(f, estilo) : 'En pausa';
       escribir(numero, f.fase === 'fin' ? '' : reloj(f.quedan));
       if (antes) avisar(antes.fase === f.fase ? avisoEntre(antes.quedan, f.quedan) : 'largo');
+      if (antes?.fase !== f.fase) figurin.seguirCuenta(f.fase);
       antes = f;
       if (f.fase === 'fin') {
         [crono, cuenta] = [null, null];

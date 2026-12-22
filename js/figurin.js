@@ -1,7 +1,7 @@
 // El muñeco en movimiento, dentro de un <canvas> que se adapta a su hueco y se gira con el dedo.
 import { h } from './dom.js';
 import { pintar, encuadrar } from './lienzo.js';
-import { linea } from './tiempo.js';
+import { alCompas, linea } from './tiempo.js';
 
 const GIRO_HABITUAL = 28;
 const GIRO_MAXIMO = 70;
@@ -29,7 +29,7 @@ function instante(ejercicio, segundos) {
 
 export function crearFigurin({ girable = false, margen = 0.03 } = {}) {
   const lienzo = h('canvas.figurin', { 'aria-hidden': 'true' });
-  let [ctx, ancho, alto, ejercicio, esterilla] = [null, 0, 0, null, undefined];
+  let [ctx, ancho, alto, ejercicio, dibujo, esterilla] = [null, 0, 0, null, null, undefined];
   let [inicio, giro, marco, camara, peticion] = [0, 0, null, undefined, 0];
 
   function encajar() {
@@ -48,7 +48,7 @@ export function crearFigurin({ girable = false, margen = 0.03 } = {}) {
   function dibujar(ahora = performance.now()) {
     if (!marco || !ctx) return;
     ctx.clearRect(0, 0, ancho, alto);
-    pintar(ctx, ejercicio, instante(ejercicio, (ahora - inicio) / 1000), marco, { esterilla, camara });
+    pintar(ctx, dibujo, instante(dibujo, (ahora - inicio) / 1000), marco, { esterilla, camara });
   }
 
   function cuadro(ahora) {
@@ -83,11 +83,17 @@ export function crearFigurin({ girable = false, margen = 0.03 } = {}) {
   return {
     nodo: lienzo,
     poner(nuevo, color) {
-      [ejercicio, esterilla, inicio, giro] = [nuevo, color, performance.now(), 0];
+      [ejercicio, dibujo, esterilla, inicio, giro] = [nuevo, nuevo, color, performance.now(), 0];
       lienzo.classList.toggle('primer-plano', Boolean(nuevo.primerPlano));
       encajar();
       dibujar(inicio);
       if (!peticion) peticion = requestAnimationFrame(cuadro);
+    },
+    /** Con la cuenta en marcha, los ejercicios que se aguantan solo se mueven para colocarse y para bajar. */
+    seguirCuenta(fase) {
+      if (!ejercicio?.aguanta) return;
+      const paso = alCompas(ejercicio, fase);
+      [dibujo, inicio] = [paso.dibujo, performance.now() - paso.desde * 1000];
     },
     parar() {
       cancelAnimationFrame(peticion);
