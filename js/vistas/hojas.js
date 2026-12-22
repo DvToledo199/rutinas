@@ -31,6 +31,13 @@ export function abrirFicha(ficha, color = colorDe(0)) {
   figurin.poner(ficha, color.color);
 }
 
+/** Hay navegadores que no dejan copiar con un botón: el texto a la vista y ya seleccionado. */
+export function abrirTexto(texto) {
+  const caja = h('textarea', { readonly: true, 'aria-label': 'Texto para la IA' }, texto);
+  abrirHoja('para-copiar', colorDe(0), () => [h('h2', {}, 'Cópialo desde aquí'), h('p', {}, 'Este navegador no deja copiar con el botón. El texto ya está seleccionado: solo falta copiarlo.'), caja]);
+  caja.select();
+}
+
 /** La rutina entera; al tocar un ejercicio se salta a él. */
 export function abrirRutina(rutina, actual, alElegir) {
   abrirHoja('indice', colorDe(actual.bloque), (cerrar) => [
