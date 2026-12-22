@@ -6,6 +6,8 @@ Es una web estática: no usa librerías ni servidor. La rutina viaja escrita en 
 
 ## Cómo se escribe una rutina
 
+Lo normal es que la escriba una IA, con el texto que se copia en la página de inicio (`js/peticion.js`). A mano se hace igual.
+
 Va detrás de la dirección de la web. Esta tiene dos bloques, uno de tres rondas con 60 segundos de descanso y otro de dos rondas con 45 segundos:
 
 ```
@@ -25,6 +27,8 @@ Los ejercicios que hay se ven en la propia web, en `#ejercicios`. Su nombre para
 1. Escribe su ficha en el archivo de su zona, dentro de `js/ejercicios/`. Lo más rápido es partir de uno parecido. Las posturas se dan en centímetros (x hacia delante, y hacia arriba, z hacia la derecha) y el resto del movimiento sale solo.
 2. Míralo en todas sus posturas en `http://localhost:8377/herramientas/hoja.html?ids=nombre-del-ejercicio&vistas=0,1`.
 3. Pasa las pruebas: avisan si un pie atraviesa el suelo, si una mano no llega o si falta algún dato de la ficha.
+
+La lista de la web y la que recibe la IA salen de estas fichas, así que no hay que tocarlas. Quien ya hubiera pegado el texto en su IA tiene que volver a copiarlo para que conozca el ejercicio nuevo.
 
 ## Trabajar en ella
 

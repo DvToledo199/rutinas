@@ -20,6 +20,13 @@ test('los botones que nombra el README existen en la app', () => {
   for (const boton of botones) assert.ok(app.includes(`'${boton}'`), boton);
 });
 
+test('el README cuenta de dónde sale el enlace antes de pedir que se abra', () => {
+  const leeme = leer('README.md');
+  const [pedir, entrenar] = ['Copiar el texto para la IA', 'Empezar'].map((boton) => leeme.indexOf(`«${boton}»`));
+  assert.ok(pedir > 0, 'dice con qué botón se copia el texto que se le da a la IA');
+  assert.ok(pedir < entrenar, 'primero se pide la rutina y después se entrena');
+});
+
 test('los límites que cuentan el README y las notas son los de la app', () => {
   const { rondas, descanso } = leerRutina('#Tope/9999x9999:sentadilla', EJERCICIOS).bloques[0];
   assert.ok(leer('README.md').includes(`hasta ${rondas} rondas`));
