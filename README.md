@@ -1,36 +1,30 @@
 # Rutinas
 
-Web para hacer rutinas de fuerza desde el móvil o la tableta. La rutina viaja escrita en el enlace: la web la lee, dibuja cada ejercicio en movimiento y lleva la cuenta de rondas y descansos. No usa librerías ni servidor, y no manda nada a ningún sitio: por dónde vas se guarda solo en el propio aparato.
+Una web para hacer tu rutina de fuerza con el móvil o la tableta delante. Te enseña cada ejercicio con un dibujo en movimiento, cuenta los segundos y los descansos, y te va llevando de un ejercicio al siguiente.
 
-## Cómo se escribe una rutina
+**Está aquí: [dvtoledo199.github.io/rutinas](https://dvtoledo199.github.io/rutinas/)**
 
-Va detrás de la dirección de la web. Esta tiene dos bloques, uno de tres rondas con 60 segundos de descanso y otro de dos rondas con 45:
+No hay que instalar ni poner en marcha nada. Se abre en el navegador, como cualquier otra página.
 
-```
-#Piernas-y-abdomen/Piernas-3x60:sentadilla=12,puente-gluteo=15/Abdomen-2x45:plancha=40s,abdominal=12-15=despacio
-```
+## Cómo se usa
 
-- Los ejercicios de un bloque se hacen seguidos. Al acabar la ronda se descansa y se vuelve al primero.
-- La cantidad puede ser repeticiones (`10`), un margen (`8-10`), todas las que se pueda (`max`), segundos (`40s`) o minutos (`1min`).
-- Detrás puede ir una nota corta, con otro signo igual: `=10=6-kg`.
-- No lleva espacios: se usan guiones.
+1. **Abre el enlace de tu rutina.** Cada rutina tiene el suyo: lo que toca ese día va escrito dentro del propio enlace.
+2. **Mira lo que toca.** Sale la lista de ejercicios. Toca cualquiera y verás cómo se hace.
+3. **Pulsa «Empezar»** y haz el ejercicio que sale en la pantalla. Si va por tiempo, toca los segundos y empieza la cuenta atrás.
+4. **Al acabarlo, pulsa «Siguiente».** La app cuenta los descansos y repite las rondas ella sola, hasta el final.
 
-Los ejercicios que hay se ven en la propia web, en `#ejercicios`. Su nombre para el enlace es el de su ficha, en `js/ejercicios/`.
+También puedes ver [todos los ejercicios que hay](https://dvtoledo199.github.io/rutinas/#ejercicios), sin abrir ninguna rutina.
 
-## Añadir un ejercicio
+## Qué puede llevar una rutina
 
-1. Escribe su ficha en el archivo de su zona, dentro de `js/ejercicios/`. Lo más rápido es partir de uno parecido. Las posturas se dan en centímetros (x hacia delante, y hacia arriba, z hacia la derecha) y el resto del movimiento sale solo.
-2. Míralo en todas sus posturas en `http://localhost:8377/herramientas/hoja.html?ids=nombre-del-ejercicio&vistas=0,1`.
-3. Pasa las pruebas: avisan si un pie atraviesa el suelo, si una mano no llega o si falta algún dato de la ficha.
+Lo que quieras: no hay un formato fijo. Pon los ejercicios que te hagan falta, en el orden que prefieras, seguidos o de uno en uno. Se pueden repetir hasta 20 rondas, con el descanso que elijas o sin descanso.
 
-## Trabajar en ella
+Cómo se escribe el enlace de una rutina nueva está en las [notas técnicas](NOTAS-TECNICAS.md).
 
-Hace falta Node. Nada que instalar.
+## Conviene saber
 
-```bash
-npm run servidor   # la abre en http://localhost:8377
-npm run preparar   # después de cada cambio: actualiza lo que se guarda en el móvil
-npm test
-```
-
-Lo que llega a la rama principal es lo que se publica.
+- **Los avisos.** En los tres últimos segundos de cada cuenta atrás, y al acabarla, suena un pitido y la pantalla da un destello. En el iPhone y el iPad hay que quitar el modo silencio para oírlos. Suenan por encima de la música, sin pararla.
+- **La pantalla** no se apaga mientras entrenas.
+- **Si paras a medias**, abre el mismo enlace ese día y sigues donde lo dejaste.
+- **Sin internet** también funciona, si la habías abierto hace poco en ese aparato.
+- **Tus datos:** no hay cuentas ni se manda nada a ningún sitio. Tu última rutina y por dónde vas se guardan solo en tu móvil.
