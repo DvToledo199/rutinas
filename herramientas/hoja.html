@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Hoja de contactos</title>
+<style>
+  body { margin: 0; padding: 8px; font: 600 13px "Avenir Next", system-ui; background: #cfd6dd; display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 8px }
+  figure { margin: 0; background: #f4f6f8; border-radius: 6px; overflow: hidden }
+  figcaption { padding: 4px 8px }
+  .f { display: flex } canvas { display: block }
+</style>
+<script type="module">
+  import { pintar, encuadrar } from '../js/lienzo.js';
+  import { linea } from '../js/tiempo.js';
+  const q = new URLSearchParams(location.search);
+  const modulo = await import(`../js/${q.get('m') ?? 'ejercicios.js'}`);
+  const todos = modulo.default ?? modulo.EJERCICIOS;
+  const ids = q.get('ids')?.split(',') ?? Object.keys(todos).slice(Number(q.get('desde') ?? 0), Number(q.get('hasta') ?? 999));
+  const lado = Number(q.get('lado') ?? 200);
+  const vistas = (q.get('vistas') ?? '0,1').split(',').map(Number);
+  document.body.style.setProperty('--cols', q.get('cols') ?? 3);
+  for (const id of ids) {
+    const ej = todos[id];
+    const { tramos } = linea(ej);
+    // 0 es la primera postura, 1 la segunda, 0.5 a mitad de camino.
+    const instante = (v) => { if (!tramos.length) return 0; const t = tramos[Math.min(Math.floor(v), tramos.length - 1)]; return v % 1 ? t.inicio + t.dura * (v % 1) : v === 0 ? 0 : tramos[Math.min(v, tramos.length) - 1].inicio + tramos[Math.min(v, tramos.length) - 1].dura + 0.01; };
+    const fig = document.createElement('figure');
+    fig.innerHTML = `<figcaption>${id}</figcaption><div class="f"></div>`;
+    document.body.append(fig);
+    const giros = q.get('giro') ? q.get('giro').split(',').map(Number) : [null];
+    for (const v of tramos.length ? vistas : [0]) for (const giro of giros) {
+      const c = document.createElement('canvas');
+      c.width = c.height = lado * 2; c.style.width = c.style.height = `${lado}px`;
+      fig.lastChild.append(c);
+      const ctx = c.getContext('2d'); ctx.scale(2, 2);
+      const camara = giro === null ? undefined : { ...ej.camara, giro };
+      pintar(ctx, ej, instante(v), encuadrar(ej, lado, lado, { camara }), { camara });
+    }
+  }
+  document.title = 'lista';
+</script>

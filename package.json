@@ -1,0 +1,10 @@
+{
+  "name": "rutinas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preparar": "node herramientas/preparar.mjs",
+    "servidor": "node herramientas/servidor.mjs",
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

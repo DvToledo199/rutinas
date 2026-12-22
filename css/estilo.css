@@ -1,0 +1,290 @@
+/* Rutinas. El color lo ponen los discos: uno por bloque. Todo lo demás es tinta sobre papel. */
+
+:root {
+  color-scheme: light;
+  --papel: #F2F5F8;
+  --tinta: #16223B;
+  --tinta-suave: #55627B;
+  --raya: #D3DCE5;
+  --metal: #A9B6C5;
+  --color: #2563F0;
+  --sombra: #1846B4;
+  --sobre: #FFFFFF;
+  --titular: "Avenir Next Condensed", "Roboto Condensed", sans-serif-condensed, "Arial Narrow", system-ui, sans-serif;
+  --lectura: "Avenir Next", Avenir, system-ui, sans-serif;
+  --mini: 104px;
+  --lado: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --sube: max(10px, env(safe-area-inset-top));
+  --baja: max(16px, env(safe-area-inset-bottom));
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+html {
+  background: var(--fondo, var(--papel));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--fondo, var(--papel));
+  color: var(--tinta);
+  font: 500 1.0625rem/1.4 var(--lectura);
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2 { font: 800 1em/1 var(--titular); letter-spacing: -.012em; text-wrap: balance; }
+ul, ol { list-style: none; padding: 0; }
+
+button, a { touch-action: manipulation; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--color); outline-offset: 3px; }
+
+.icono { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.icono-play { fill: currentColor; }
+.solo-voz { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Solo se llega a ver si la app tarda o no puede cargar */
+.cargando { padding: 40vh var(--lado) 0; text-align: center; color: var(--tinta-suave); animation: asoma .3s 1.5s backwards; }
+@keyframes asoma { from { opacity: 0; } }
+
+/* Botones de abajo: siempre en el mismo sitio y con el mismo tamaño */
+
+.mandos { display: grid; grid-auto-flow: column; grid-template-columns: auto 1fr; gap: 12px; }
+.mandos > :only-child { grid-column: 1 / -1; }
+.principal, .secundario {
+  display: grid; place-items: center; min-height: 68px; border-radius: 20px; text-align: center; text-decoration: none;
+  font: 800 1.75rem/1 var(--titular); letter-spacing: -.005em;
+  transition: scale .12s ease-out;
+}
+.principal { padding-inline: 20px; background: var(--tinta); color: #FFFFFF; }
+.secundario { min-width: 68px; padding-inline: 14px; background: var(--raya); color: var(--tinta); }
+.secundario.con-texto { padding-inline: 22px; font-size: 1.375rem; }
+.principal:active, .secundario:active, .crono:active { scale: .97; }
+.secundario:disabled { opacity: .4; cursor: default; }
+.mandos.apilados { grid-auto-flow: row; grid-template-columns: 1fr; }
+
+/* La barra que se va cargando */
+
+.barra { position: relative; display: flex; align-items: center; height: 42px; padding-left: 20px; }
+.barra::before { content: ""; position: absolute; inset: 0; margin-block: auto; height: 7px; border-radius: 4px; background: var(--metal); }
+.barra::after { content: ""; position: absolute; left: 7px; width: 10px; height: 20px; border-radius: 3px; background: var(--metal); filter: brightness(.78); }
+.disco {
+  flex: 0 1 15px; min-width: 4px; height: calc(100% - var(--orden, 0) * 4px); margin-left: 3px; border-radius: 5px; position: relative;
+  border: 2.5px solid var(--disco); background: linear-gradient(to top, var(--disco) calc(var(--parte, 0) * 100%), var(--papel) 0);
+}
+.disco.otro-bloque { margin-left: 11px; }
+.disco.pendiente { border-color: color-mix(in srgb, var(--disco) 38%, var(--papel)); }
+.disco.puesto { background: var(--disco); }
+.disco.recien { animation: encaja .55s cubic-bezier(.2, .9, .3, 1); }
+@keyframes encaja { from { transform: translateX(min(60vw, 420px)); } 75% { transform: translateX(-3px); } }
+
+.discos { display: inline-flex; align-items: center; gap: 2px; height: 26px; }
+.discos .disco { flex: none; width: 8px; height: 100%; margin: 0; border-radius: 3px; }
+
+/* Portada */
+
+.portada { display: grid; min-height: 100dvh; padding: calc(var(--sube) + 14px) var(--lado) 0; align-content: start; grid-template-rows: auto 1fr auto; }
+.portada-titulo { display: grid; gap: 10px; }
+.portada-titulo h1 { font-size: clamp(3.2rem, 1.6rem + 7.4vmin, 6rem); line-height: .9; text-wrap: balance; }
+.portada-titulo p { font-size: 1.1875rem; color: var(--tinta-suave); }
+.portada-titulo .barra { margin-top: 8px; }
+.portada-desfile { display: none; }
+.portada-lista { padding-block: 26px 20px; }
+.portada-mandos { position: sticky; bottom: 0; margin-inline: calc(-1 * var(--lado)); padding: 12px var(--lado) var(--baja); background: var(--papel); box-shadow: 0 -1px 0 var(--raya); }
+.aviso { padding: 12px 16px; margin-bottom: 20px; border-radius: 12px; background: #FFE9B0; color: var(--tinta); font-size: 1rem; }
+
+.bloques { display: grid; gap: 30px; }
+.bloque header { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; margin-bottom: 6px; }
+.bloque h2 { font-size: 1.625rem; }
+.bloque header p { grid-column: 1 / -1; color: var(--tinta-suave); font-size: 1rem; }
+
+.fila { display: grid; grid-template-columns: var(--mini) 1fr; align-items: center; gap: 14px; width: 100%; padding-block: 6px; border-radius: 14px; }
+.miniatura { width: var(--mini); height: calc(var(--mini) * .85); display: block; }
+.miniatura.sin-dibujo { display: grid; place-items: center; font: 800 2.5rem/1 var(--titular); color: var(--metal); }
+.fila-texto { display: grid; gap: 2px; }
+.fila-nombre { font: 700 1.375rem/1.05 var(--titular); text-wrap: balance; }
+.fila-cantidad { font-size: 1.0625rem; }
+.fila-nota { font-size: .9375rem; line-height: 1.3; color: var(--tinta-suave); }
+.fila[aria-current] { background: color-mix(in srgb, var(--color) 13%, var(--papel)); }
+
+/* Entrenar */
+
+.entreno, .final, .inicio { height: 100dvh; overflow: hidden; padding: var(--sube) var(--lado) var(--baja); }
+.entreno { display: grid; position: relative; isolation: isolate; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+html:has(.entreno) { overscroll-behavior: none; }
+.entreno.ejercicio { grid-template: "arriba" auto "barra" auto "escena" minmax(0, 1fr) "texto" auto "luego" auto "mandos" auto / minmax(0, 1fr); }
+.entreno.descanso { grid-template: "arriba" auto "barra" auto "cuenta" minmax(0, 1fr) "proximo" auto "mandos" auto / minmax(0, 1fr); }
+
+.arriba { grid-area: arriba; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
+.redondo { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -9px; }
+.redondo:last-child { margin: 0 -9px 0 9px; }
+.donde { text-align: center; font-weight: 600; }
+.entreno .barra { grid-area: barra; margin-top: 4px; }
+.escena { position: relative; min-height: 0; }
+.entreno.ejercicio .escena { grid-area: escena; margin-block: 6px 10px; }
+.figurin { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.figurin.girable { touch-action: pan-y; cursor: grab; }
+.figurin.girable:active { cursor: grabbing; }
+/* Los primeros planos se salen del cuadro: con marco se ve que es a propósito */
+.primer-plano { border-radius: 20px; background: color-mix(in srgb, var(--color) 14%, var(--papel)); }
+.miniatura.primer-plano { border-radius: 12px; }
+.sin-dibujo-aviso { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--tinta-suave); }
+
+.texto { grid-area: texto; }
+.texto h1, .proximo h1 { font-size: clamp(2.2rem, 1.15rem + 4.5vmin, 4.2rem); line-height: .95; }
+.cantidad { font: 700 clamp(1.5rem, .95rem + 2.4vmin, 2.5rem)/1.15 var(--titular); margin-top: 4px; }
+.nota { font-size: 1.125rem; }
+.como { min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--color); }
+.consejos { display: none; }
+.luego { grid-area: luego; padding-block: 8px 12px; border-top: 1px solid var(--raya); color: var(--tinta-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.entreno .mandos { grid-area: mandos; }
+
+.entreno.adelante .escena, .entreno.adelante .texto { animation: entra .22s ease-out; }
+.entreno.atras .escena, .entreno.atras .texto { animation: entra .22s ease-out; --desde: -28px; }
+@keyframes entra { from { transform: translateX(var(--desde, 28px)); } }
+
+/* Cronómetro: el propio texto de los segundos es el botón */
+
+.crono {
+  position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+  width: 100%; min-height: 64px; margin-top: 10px; padding: 8px 20px 8px 16px; border-radius: 20px;
+  background: var(--color); color: var(--sobre); font: 800 1.625rem/1.05 var(--titular); transition: scale .12s ease-out;
+}
+.crono::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sombra); transform-origin: right; transform: scaleX(calc(1 - var(--nivel, 1))); transition: transform .25s linear; }
+.crono[data-fase="listo"]::before, .crono[data-fase="fin"]::before { transform: scaleX(0); transition: none; }
+.crono-numero { font: inherit; font-size: clamp(6.5rem, 30vmin, 12rem); line-height: .82; font-variant-numeric: tabular-nums; }
+.crono-numero.largo { font-size: clamp(4.5rem, 20vmin, 9rem); }
+.crono-numero:empty { display: none; }
+.crono[data-fase="fin"] { background: var(--raya); color: var(--tinta); }
+
+/* Descanso: la pantalla se inunda del color del bloque y se va vaciando */
+
+.entreno.descanso { background: var(--sombra); color: var(--sobre); }
+.entreno.descanso::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color); transform-origin: bottom; transform: scaleY(var(--nivel, 1)); transition: transform .25s linear; }
+.descanso .barra::before { background: var(--sobre); opacity: .45; }
+.descanso .barra::after { background: var(--sobre); filter: none; }
+.descanso .disco { --disco: var(--sobre) !important; }
+.descanso .disco.pendiente { border-color: color-mix(in srgb, var(--sobre) 55%, var(--color)); background: var(--color); }
+.descanso-cuenta { grid-area: cuenta; display: grid; place-items: center; }
+.descanso-numero { font: 800 clamp(10rem, 54vmin, 25rem)/.8 var(--titular); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.descanso-numero.largo { font-size: clamp(7rem, 38vmin, 17rem); }
+.proximo { grid-area: proximo; display: grid; grid-template-columns: minmax(120px, 38%) 1fr; align-items: center; gap: 14px; padding-bottom: 18px; }
+.proximo .escena { height: clamp(120px, 21dvh, 260px); }
+.proximo h1 { font-size: clamp(1.9rem, 1rem + 3.9vmin, 3.6rem); }
+.descanso .secundario { background: color-mix(in srgb, var(--sobre) 22%, var(--color)); color: var(--sobre); }
+.descanso :focus-visible { outline-color: var(--sobre); }
+
+/* Final e inicio */
+
+.final, .inicio { display: grid; grid-template: "escena" minmax(0, 1fr) "texto" auto "mandos" auto / minmax(0, 1fr); gap: 14px; }
+.final .texto h1, .inicio .texto h1 { font-size: clamp(2.8rem, 1.4rem + 6vmin, 5.4rem); }
+.final .mandos, .inicio .mandos { grid-area: mandos; }
+.inicio .texto { display: grid; gap: 10px; padding-bottom: 8px; }
+.inicio .texto p { font-size: 1.1875rem; color: var(--tinta-suave); }
+
+/* Hojas que se abren por encima */
+
+.hoja { margin: auto auto 0; width: min(100%, 720px); max-width: none; max-height: 94dvh; padding: 0; border: 0; border-radius: 26px 26px 0 0; background: var(--papel); color: var(--tinta); overscroll-behavior: contain; animation: sube .26s cubic-bezier(.2, .8, .3, 1); }
+.hoja::backdrop { background: rgb(22 34 59 / .55); }
+@keyframes sube { from { transform: translateY(40%); } }
+.hoja-dentro { padding: 20px var(--lado) 0; }
+.hoja h2 { font-size: clamp(2rem, 1.2rem + 3.6vmin, 3rem); }
+.hoja .bloque h2 { font-size: 1.625rem; }
+.hoja .bloques { margin-block: 20px; }
+.hoja .mandos { position: sticky; bottom: 0; margin-inline: calc(-1 * var(--lado)); padding: 12px var(--lado) var(--baja); background: var(--papel); }
+.ficha .escena { height: min(40dvh, 420px); }
+.ficha-texto { display: grid; gap: 14px; padding-block: 12px 8px; }
+.claves { display: grid; gap: 8px; }
+.claves li { padding-left: 20px; position: relative; font-size: 1.125rem; }
+.claves li::before { content: ""; position: absolute; left: 0; top: .32em; width: 8px; height: .82em; border-radius: 3px; background: var(--color); }
+.evita { font-size: 1.125rem; }
+.datos { color: var(--tinta-suave); font-size: 1rem; }
+
+/* Catálogo */
+
+.catalogo { padding: calc(var(--sube) + 14px) var(--lado) var(--baja); }
+.catalogo h1 { font-size: clamp(3.2rem, 1.6rem + 7.4vmin, 6rem); }
+.catalogo header p { margin-top: 8px; color: var(--tinta-suave); font-size: 1.1875rem; }
+.zonas { position: sticky; top: 0; z-index: 1; display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; margin: 14px calc(-1 * var(--lado)) 0; padding: var(--sube) var(--lado) 0; background: var(--papel); box-shadow: 0 1px 0 var(--raya); }
+.zonas button { flex: none; min-height: 46px; font-weight: 600; }
+.catalogo section { padding-top: 26px; scroll-margin-top: calc(var(--sube) + 40px); }
+.catalogo h2 { font-size: 2rem; margin-bottom: 8px; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 4px 24px; }
+
+/* Tableta en vertical: sobra sitio para los consejos a la vista */
+
+@media (min-width: 700px) and (min-height: 900px) {
+  :root { --mini: 148px; --lado: max(40px, env(safe-area-inset-left)); --sube: max(22px, env(safe-area-inset-top)); --baja: max(30px, env(safe-area-inset-bottom)); }
+  .entreno .consejos { display: grid; gap: 10px; margin-top: 16px; }
+  .como { display: none; }
+  .barra { height: 56px; }
+  .disco { flex-basis: 20px; }
+  .donde { font-size: 1.375rem; }
+  .luego { font-size: 1.25rem; padding-block: 14px 18px; margin-top: 18px; }
+  .principal, .secundario { min-height: 84px; font-size: 2.125rem; }
+  .secundario { min-width: 100px; }
+  .bloques { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); align-items: start; }
+  .fila-nombre { font-size: 1.625rem; }
+  .fila-cantidad { font-size: 1.1875rem; }
+  .zonas { gap: 15px; }
+}
+
+/* Apaisado: dibujo a la izquierda, texto y botones a la derecha */
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .entreno.ejercicio { grid-template: "arriba arriba" auto "barra barra" auto "escena texto" minmax(0, 1fr) "escena luego" auto "escena mandos" auto / minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 36px; }
+  .entreno.descanso { grid-template: "arriba arriba" auto "barra barra" auto "cuenta proximo" minmax(0, 1fr) "cuenta mandos" auto / minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 36px; }
+  .entreno.ejercicio .texto { align-self: center; }
+  .proximo { grid-template-columns: 1fr; align-content: center; }
+  .final, .inicio { grid-template: "escena texto" minmax(0, 1fr) "escena mandos" auto / minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 36px; }
+  .final .texto, .inicio .texto { align-self: center; }
+  .portada { grid-template: "titulo lista" 1fr "mandos lista" auto / minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 48px; padding-bottom: 0; }
+  .portada-titulo { grid-area: titulo; position: sticky; top: calc(var(--sube) + 14px); align-self: start; }
+  .portada-lista { grid-area: lista; padding-top: 6px; }
+  .portada-mandos { grid-area: mandos; margin-inline: 0; padding-inline: 0; box-shadow: none; }
+}
+
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 620px) {
+  :root { --mini: 128px; --lado: max(40px, env(safe-area-inset-left)); --sube: max(18px, env(safe-area-inset-top)); --baja: max(26px, env(safe-area-inset-bottom)); }
+  .portada { grid-template: "titulo lista" auto "desfile lista" 1fr "mandos lista" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .portada-desfile { display: block; grid-area: desfile; position: sticky; top: 240px; height: calc(100dvh - 370px); min-height: 0; }
+  .donde { font-size: 1.25rem; }
+  .entreno .consejos { display: grid; gap: 10px; margin-top: 18px; }
+  .proximo .escena { width: min(100%, 360px); height: min(40dvh, 320px); }
+  .como { display: none; }
+}
+
+/* Móvil pequeño: el dibujo necesita el sitio que gastan las letras grandes */
+
+@media (orientation: portrait) and (max-height: 600px) {
+  .texto h1, .proximo h1 { font-size: 1.95rem; }
+  .crono-numero { font-size: 5rem; }
+  .crono-numero.largo { font-size: 4rem; }
+}
+
+/* Móvil tumbado: hay muy poca altura */
+
+@media (orientation: landscape) and (max-height: 480px) {
+  .entreno.ejercicio { grid-template: "arriba arriba" auto "barra texto" auto "escena texto" minmax(0, 1fr) "escena luego" auto "escena mandos" auto / minmax(0, 1.25fr) minmax(0, 1fr); }
+  .barra { height: 28px; }
+  .texto h1, .proximo h1 { font-size: 1.65rem; }
+  .cantidad { font-size: 1.375rem; }
+  .crono { min-height: 54px; margin-top: 6px; padding-block: 5px; }
+  .crono-numero, .crono-numero.largo { font-size: 3.25rem; }
+  .nota { font-size: 1rem; line-height: 1.2; }
+  .como { min-height: 36px; }
+  .luego { padding-block: 6px 8px; }
+  .principal, .secundario { min-height: 56px; border-radius: 16px; font-size: 1.5rem; }
+  .proximo .escena { display: none; }
+  .ficha .hoja-dentro { display: grid; grid-template: "escena texto" 1fr "mandos mandos" auto / minmax(0, 1fr) minmax(0, 1.35fr); column-gap: 24px; }
+  .ficha .escena { grid-area: escena; height: auto; min-height: 48dvh; }
+  .ficha .mandos { grid-area: mandos; }
+  .ficha-texto { grid-area: texto; gap: 9px; padding-top: 0; }
+  .descanso-numero { font-size: 48dvh; }
+  .descanso-numero.largo { font-size: 38dvh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
