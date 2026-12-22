@@ -27,6 +27,7 @@ export function crearServicio() {
 const VERSION = 'rutinas-${huella(archivos, 'hex').slice(0, 12)}';
 // Cada archivo va con su huella: si llega uno de otra versión, no se guarda nada y se reintenta otro día.
 const ARCHIVOS = ${archivos};
+const RAIZ = new URL('./', self.location);
 
 self.addEventListener('install', (evento) => {
   const guardar = async () => {
@@ -39,21 +40,29 @@ self.addEventListener('install', (evento) => {
 
 self.addEventListener('activate', (evento) => {
   const limpiar = async () => {
-    const viejas = (await caches.keys()).filter((clave) => clave.startsWith('rutinas-') && clave !== VERSION);
-    await Promise.all(viejas.map((clave) => caches.delete(clave)));
+    const otras = (await caches.keys()).filter((clave) => clave.startsWith('rutinas-') && clave !== VERSION);
+    // La anterior se queda, por si hay una página abierta que aún la usa.
+    await Promise.all(otras.slice(0, -1).map((clave) => caches.delete(clave)));
     await self.clients.claim();
   };
   evento.waitUntil(limpiar());
 });
 
+// Cada versión se sirve desde una carpeta con su nombre, «rutinas-1a2b/js/app.js», que solo existe aquí.
+// Al recargar, Safari aprovecha sin preguntar las piezas que tiene en memoria: si se llamasen igual, juntaría dos versiones.
 self.addEventListener('fetch', (evento) => {
   const { request } = evento;
   const { origin, pathname } = new URL(request.url);
-  if (request.method !== 'GET' || origin !== self.location.origin) return;
+  if (request.method !== 'GET' || origin !== RAIZ.origin || !pathname.startsWith(RAIZ.pathname)) return;
   const responder = async () => {
-    const cache = await caches.open(VERSION);
-    const esLaPortada = pathname === new URL('./', self.location).pathname;
-    return (await cache.match(esLaPortada ? 'index.html' : request, { ignoreSearch: true })) ?? fetch(request);
+    const ruta = pathname.slice(RAIZ.pathname.length);
+    const cacheName = ruta.startsWith('rutinas-') ? ruta.split('/')[0] : VERSION;
+    const archivo = ruta.replace(cacheName + '/', '') || 'index.html';
+    const guardado = await caches.match(archivo, { cacheName });
+    if (!guardado) return fetch(request);
+    const contenido = archivo === 'index.html' ? (await guardado.text()).replace(/(href|src)="(css|js)[/]/g, '$1="' + VERSION + '/$2/') : await guardado.blob();
+    // Una respuesta nueva, porque la guardada recuerda su dirección sin carpeta y ahí buscaría lo que importa cada módulo.
+    return new Response(contenido, { headers: { 'content-type': guardado.headers.get('content-type') } });
   };
   evento.respondWith(responder());
 });
